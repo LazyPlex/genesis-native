@@ -1,0 +1,29 @@
+name: Genesis Native public reference validation
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU PyTorch
+        run: python -m pip install --disable-pip-version-check "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+      - name: Run public reference tests
+        run: python -m unittest discover -s tests -v
+      - name: Execute 5-step synthetic smoke training
+        run: python smoke_experiment.py --steps 5 --output data/public-ci-smoke
+      - name: Verify checkpoint and synthetic metrics
+        run: |
+          python -c "from pathlib import Path; import json; root=Path('data/public-ci-smoke'); assert (root/'genesis.pt').is_file(); metrics=[json.loads(s) for s in (root/'metrics.jsonl').read_text().splitlines()]; assert metrics and metrics[-1]['step']==5"
