@@ -14,12 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Initialize SHA-256 Git object format
-        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          persist-credentials: false
+      - name: Checkout SHA-256 repository
+        shell: bash
+        run: |
+          git init --object-format=sha256 "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin https://github.com/LazyPlex/genesis-native.git
+          git -C "$GITHUB_WORKSPACE" fetch --depth=1 origin main
+          git -C "$GITHUB_WORKSPACE" checkout --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
