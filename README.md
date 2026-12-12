@@ -45,6 +45,10 @@ python prepare_data.py --input your-corpus.jsonl --output data/prepared --allow-
 
 Each JSONL document must declare `text`, `source` and `license`. A claimed license tag is **not** permission to copy, redistribute, or train on content. Review actual rights, privacy, and terms first.
 
+## Reproducible validation
+
+The original public release passed [7 unit tests and a 5-step CPU training/checkpoint smoke test](https://github.com/LazyPlex/LazyPlex/actions/runs/49009217746). See [VALIDATION.md](VALIDATION.md) for the exact scope and limitations. Those results do not imply general language-model competence. Continuous integration for this dedicated repository is also configured under [GitHub Actions](https://github.com/LazyPlex/genesis-native/actions).
+
 ## Research boundaries
 
 The separately maintained private Genesis development line investigates larger architectures, instruction learning, multilingual behavior and reproducible evaluation. A research target of up to **10 billion dense parameters** is a resource ceiling, not a statement that such a model has been trained or released. The public reference here contains only the smaller functional implementations and tests; no private checkpoints are redistributed. Benchmark scores and wider model quality cannot be inferred from passing these unit tests.
