@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Initialize SHA-256 Git object format
+        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
       - uses: actions/checkout@v4
         with:
           ref: main
