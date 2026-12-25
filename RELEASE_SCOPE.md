@@ -1,21 +1,42 @@
 # Public release scope
 
-Source snapshot selected from the private `LazyPlex/LLM-Model` repository on 2026-12-12. Canonical public release: https://github.com/LazyPlex/genesis-native .
+Canonical public release: https://github.com/LazyPlex/genesis-native
+Last reviewed: 25 December 2026.
 
-Included by explicit allowlist:
-- `genesis.py`, `tokenizer.py`, `prepare_data.py`, `smoke_experiment.py`
-- `benchmark_splits.py`, `instruction.py`, `synthetic_native.py`
-- four small deterministic unit-test modules
-- `requirements.txt` and newly written public documentation
+This repository is a public reference snapshot selected from the private
+`LazyPlex/LLM-Model` flagship repository. The flagship remains private; this
+snapshot does not mirror it and does not represent its current internal state
+beyond the dated summary in [STATUS.md](STATUS.md).
+
+Included:
+- Small reference source files (`genesis.py`, `tokenizer.py`,
+  `prepare_data.py`, `smoke_experiment.py`, `benchmark_splits.py`,
+  `instruction.py`, `synthetic_native.py`)
+- Four small deterministic unit-test modules under `tests/`
+- `requirements.txt`, CI configuration under `.github/workflows/`, and public
+  documentation (`README.md`, `STATUS.md`, `VALIDATION.md`,
+  `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`)
 
 Excluded:
-- all private repository history and internal workflow files
-- all corpora and source registries, including possible third-party text
-- all checkpoints, trained weights, GPU outputs and notebooks
-- internal planning reports, cloud addresses, storage manifests and authorization details
+- All private repository history and internal workflow files
+- All corpora and source registries, including possible third-party text
+- All checkpoints, trained weights, GPU outputs, and notebooks
+- Internal planning reports, cloud addresses, storage manifests, and
+  authorisation details
+- Genesis Flexi / Flexi-90 and LP AI code, data, and weights
 
-## What has and has not been checked
+## Licence
 
-The selected source files were reviewed for obvious credential-token patterns, external-service calls and dependency boundaries before publication. That screening is **not** a formal security audit or a complete third-party licensing investigation. The project license applies to the published original code and documents only; any redistributor must comply with third-party dependency licenses separately.
+The published original code and documents in this repository are under the
+MIT licence in [LICENSE](LICENSE), copyright LazyPlex. That licence grants no
+rights to private Lazy Plex research, third-party datasets, or external
+models. Redistributors must comply with third-party dependency licences
+separately.
 
-No state of the private training project was modified to prepare this public source snapshot. The public release does not claim that the 1B/2B/8B research lineages are represented by trained, downloadable models.
+## Checks and their limits
+
+Selected source files were screened for obvious credential patterns,
+external-service calls, and dependency boundaries before publication. That
+screening is not a formal security audit or a complete third-party licensing
+investigation. No trained model is offered, and no capability claim beyond
+reference-code mechanics is made.
